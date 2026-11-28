@@ -1,0 +1,299 @@
+---
+title: "Hologram"
+description: "Hologram: неофициальный клиент Telegram. Скоро."
+mode: "wide"
+---
+
+<Site />
+
+export const Site = () => {
+  const [lang, setLang] = React.useState("ru");
+  const [dark, setDark] = React.useState(true);
+  const [tab, setTab] = React.useState(0);
+  const [ripples, setRipples] = React.useState([]);
+  const [fact, setFact] = React.useState(0);
+  const T = {
+    ru: {
+      chip: "В разработке",
+      headline: "Скоро",
+      desc: "Экспериментальный неофициальный клиент Telegram, основанный на исходном коде оригинала.",
+      appRole: "Форк Telegram для Android",
+      status: "Статус",
+      statusVal: "Скоро",
+      devRole: "Разработчик",
+      contact: "Связаться",
+      write: "Написать",
+      theme: "Тёмная тема",
+      tabs: ["Приложение", "Разработчик"],
+      progress: "Идёт разработка",
+      made: "Сделано с любовью",
+      srcTitle: "Исходный код сайта",
+      aboutTitle: "О проекте",
+      facts: [
+        { icon: "android", label: "Платформа", value: "Android 6.0+" },
+        { icon: "send", label: "Telegram", value: "13.2.2" },
+        { icon: "package_2", label: "Пакет", value: "com.hologram" }
+      ],
+      notifyTitle: "Не пропусти релиз",
+      notifyText: "Напиши разработчику в Telegram, чтобы узнать о выходе первым."
+    },
+    en: {
+      chip: "In development",
+      headline: "Soon",
+      desc: "Experimental unofficial Telegram client based on the original source code.",
+      appRole: "Telegram fork for Android",
+      status: "Status",
+      statusVal: "Soon",
+      devRole: "Developer",
+      contact: "Contact",
+      write: "Message",
+      theme: "Dark theme",
+      tabs: ["App", "Developer"],
+      progress: "Work in progress",
+      made: "Made with love",
+      srcTitle: "Website source code",
+      aboutTitle: "About",
+      facts: [
+        { icon: "android", label: "Platform", value: "Android 6.0+" },
+        { icon: "send", label: "Telegram", value: "13.2.2" },
+        { icon: "package_2", label: "Package", value: "com.hologram" }
+      ],
+      notifyTitle: "Don't miss the release",
+      notifyText: "Message the developer on Telegram to be the first to know."
+    }
+  };
+  const t = T[lang];
+  const tg = "https://theftfelt.t.me";
+  const src = "https://github.com/ezxa21321/hologram-website";
+
+  const ripple = (id) => (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const key = Date.now() + Math.random();
+    const size = Math.max(r.width, r.height) * 2.2;
+    setRipples((p) => [...p, { key, id, x: e.clientX - r.left - size / 2, y: e.clientY - r.top - size / 2, size }]);
+    setTimeout(() => setRipples((p) => p.filter((x) => x.key !== key)), 600);
+  };
+  const R = ({ id }) => ripples.filter((r) => r.id === id).map((r) => (
+    <span key={r.key} className="m3-ripple" style={{ left: r.x, top: r.y, width: r.size, height: r.size }} />
+  ));
+  const I = ({ n, fill, size }) => (
+    <span className="m3-ic" style={{ fontSize: size || 24, fontVariationSettings: `'FILL' ${fill ? 1 : 0}, 'wght' 500` }}>{n}</span>
+  );
+  const Icon = () => (
+    <>
+      <img src="/images/icon-bg.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", margin: 0 }} />
+      <img src="/images/icon-fg.webp" alt="Hologram" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", margin: 0, transform: "scale(1.5)" }} />
+    </>
+  );
+
+  return (
+    <div className={"not-prose m3 " + (dark ? "m3-dark" : "m3-light")}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&family=Unbounded:wght@500;700;900&family=Roboto+Mono:wght@500&family=Material+Symbols+Rounded:opsz,wght,FILL@24,400..700,0..1&display=swap');
+        .m3-light { --pr:#8E4A6F; --on-pr:#FFFFFF; --prc:#FFD8E9; --on-prc:#3A0729; --sec:#715764; --sc:#FBD9E8; --on-sc:#291520;
+          --ter:#7F553A; --tc:#FFDBC8; --on-tc:#311302; --sf:#FFF8F8; --sf1:#FAF0F3; --sf2:#F4EAEE; --sf3:#EEE4E8; --sfh:#E9DEE2;
+          --on-sf:#21191D; --on-sfv:#504348; --ol:#827378; --olv:#D4C2C7; }
+        .m3-dark { --pr:#FFAFD8; --on-pr:#561D3F; --prc:#713357; --on-prc:#FFD8E9; --sec:#DFBDCC; --sc:#584050; --on-sc:#FBD9E8;
+          --ter:#F3BB9A; --tc:#643F25; --on-tc:#FFDBC8; --sf:#181115; --sf1:#211A1D; --sf2:#251E21; --sf3:#30282C; --sfh:#3B3236;
+          --on-sf:#EEDFE3; --on-sfv:#D4C2C7; --ol:#9D8C91; --olv:#504348; }
+        .m3 { --emph: cubic-bezier(.2,0,0,1); --emph-dec: cubic-bezier(.05,.7,.1,1); --spring: cubic-bezier(.34,1.56,.64,1);
+          position: relative; overflow: hidden; width: 100%; border-radius: 28px; background: var(--sf); color: var(--on-sf);
+          font-family: "Roboto Flex", Roboto, system-ui, sans-serif; transition: background .5s var(--emph), color .5s var(--emph); }
+        .m3 * { box-sizing: border-box; }
+        .m3-ic { font-family: "Material Symbols Rounded"; font-weight: normal; line-height: 1; letter-spacing: normal; display: inline-block; white-space: nowrap; -webkit-font-smoothing: antialiased; }
+        .m3-display { font-family: "Unbounded", "Roboto Flex", sans-serif; }
+        .m3-mono { font-family: "Roboto Mono", monospace; }
+        .m3-state { position: relative; overflow: hidden; isolation: isolate; }
+        .m3-state::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0; transition: opacity .2s var(--emph); pointer-events: none; }
+        .m3-state:hover::after { opacity: .08; } .m3-state:active::after { opacity: .12; }
+        .m3-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .2; pointer-events: none; animation: m3-rip .6s var(--emph) forwards; }
+        @keyframes m3-rip { from { transform: scale(0); opacity: .25; } to { transform: scale(1); opacity: 0; } }
+        @keyframes m3-enter { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+        @keyframes m3-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        @keyframes m3-morph { 0%,100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0); } 50% { border-radius: 63% 37% 38% 62% / 55% 61% 39% 45%; transform: rotate(180deg); } }
+        @keyframes m3-bar1 { 0% { left: -35%; right: 100%; } 60%,100% { left: 100%; right: -90%; } }
+        @keyframes m3-bar2 { 0% { left: -200%; right: 100%; } 60%,100% { left: 107%; right: -8%; } }
+        @keyframes m3-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .m3-enter { animation: m3-enter .7s var(--emph-dec) both; }
+        .m3-fade { animation: m3-fade .4s var(--emph-dec) both; }
+        .m3-bar { height: 64px; padding: 0 8px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--sf2); }
+        .m3-iconbtn { width: 40px; height: 40px; border-radius: 20px; border: 0; background: transparent; color: var(--on-sfv); display: grid; place-items: center; cursor: pointer; }
+        .m3-seg { display: inline-flex; height: 40px; border: 1px solid var(--ol); border-radius: 20px; overflow: hidden; }
+        .m3-seg button { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; background: transparent; color: var(--on-sf); font: 500 14px/20px "Roboto Flex", sans-serif; letter-spacing: .1px; cursor: pointer; transition: background .3s var(--emph), color .3s var(--emph); }
+        .m3-seg button + button { border-left: 1px solid var(--ol); }
+        .m3-seg button[aria-pressed="true"] { background: var(--sc); color: var(--on-sc); }
+        .m3-seg .m3-check { width: 0; overflow: hidden; transition: width .3s var(--spring); }
+        .m3-seg button[aria-pressed="true"] .m3-check { width: 18px; }
+        .m3-hero { position: relative; padding: 56px 24px 40px; text-align: center; }
+        .m3-shape { position: absolute; pointer-events: none; animation: m3-morph 18s ease-in-out infinite; }
+        .m3-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px 0 8px; border-radius: 8px; border: 1px solid var(--olv); color: var(--on-sfv); font: 500 14px/20px "Roboto Flex"; background: var(--sf1); }
+        .m3-headline { font-size: clamp(64px, 13vw, 160px); font-weight: 900; line-height: 1; margin: 20px 0 0; color: var(--pr); letter-spacing: -.03em; }
+        .m3-lin { position: relative; height: 4px; width: min(320px, 80%); margin: 28px auto 8px; border-radius: 2px; background: var(--prc); overflow: hidden; }
+        .m3-lin span { position: absolute; top: 0; bottom: 0; background: var(--pr); border-radius: 2px; }
+        .m3-tabs { display: flex; justify-content: center; border-bottom: 1px solid var(--olv); margin: 0 24px; }
+        .m3-tab { position: relative; flex: 0 1 200px; height: 48px; border: 0; background: transparent; color: var(--on-sfv); font: 500 14px "Roboto Flex"; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .m3-tab[aria-selected="true"] { color: var(--pr); }
+        .m3-ind { position: absolute; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--pr); transition: left .45s var(--emph), width .45s var(--emph); }
+        .m3-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 24px; max-width: 760px; margin: 0 auto; }
+        .m3-card { border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px; transition: transform .4s var(--emph), box-shadow .4s var(--emph), background .4s var(--emph); }
+        .m3-card:hover { transform: translateY(-4px); }
+        .m3-elev { background: var(--sf1); box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15); }
+        .m3-elev:hover { box-shadow: 0 2px 3px rgba(0,0,0,.3), 0 6px 10px 4px rgba(0,0,0,.15); }
+        .m3-filled { background: var(--prc); color: var(--on-prc); }
+        .m3-out { background: var(--sf); border: 1px solid var(--olv); }
+        .m3-sel { outline: 3px solid var(--pr); outline-offset: 2px; }
+        .m3-btn { height: 40px; padding: 0 24px 0 16px; border-radius: 20px; border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 14px "Roboto Flex"; letter-spacing: .1px; text-decoration: none; cursor: pointer; }
+        .m3-btn-f { background: var(--pr); color: var(--on-pr); }
+        .m3-btn-t { background: var(--sc); color: var(--on-sc); }
+        .m3-label { font: 500 12px/16px "Roboto Mono"; letter-spacing: .5px; text-transform: uppercase; opacity: .8; }
+        .m3-switch { position: relative; width: 52px; height: 32px; border-radius: 16px; border: 2px solid var(--ol); background: var(--sfh); cursor: pointer; padding: 0; transition: background .3s var(--emph), border-color .3s var(--emph); flex: none; }
+        .m3-switch[aria-checked="true"] { background: var(--pr); border-color: var(--pr); }
+        .m3-thumb { position: absolute; top: 50%; left: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--ol); transform: translateY(-50%); display: grid; place-items: center; transition: all .35s var(--spring); }
+        .m3-switch[aria-checked="true"] .m3-thumb { left: 22px; width: 24px; height: 24px; background: var(--on-pr); color: var(--prc); }
+        .m3-fab { position: absolute; right: 24px; bottom: 24px; height: 56px; padding: 0 20px 0 16px; border-radius: 16px; background: var(--tc); color: var(--on-tc); display: inline-flex; align-items: center; gap: 12px; font: 500 16px "Roboto Flex"; text-decoration: none;
+          box-shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 8px 3px rgba(0,0,0,.15); transition: box-shadow .3s var(--emph), transform .3s var(--emph); }
+        .m3-fab:hover { box-shadow: 0 2px 3px rgba(0,0,0,.3), 0 6px 10px 4px rgba(0,0,0,.15); transform: translateY(-2px); }
+        @media (max-width: 640px) { .m3-fab { position: static; margin: 0 24px 24px; display: flex; justify-content: center; } }
+        @media (prefers-reduced-motion: reduce) { .m3 *, .m3 *::before, .m3 *::after { animation: none !important; transition: none !important; } }
+      `}</style>
+
+      <div className="m3-bar m3-enter">
+        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+          <div style={{ position: "relative", width: 36, height: 36, borderRadius: 12, overflow: "hidden", flex: "none" }}><Icon /></div>
+          <span className="m3-display" style={{ fontSize: 20, fontWeight: 700 }}>Hologram</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div className="m3-seg" role="group" aria-label="Language">
+            {["ru", "en"].map((l) => (
+              <button key={l} type="button" className="m3-state" aria-pressed={lang === l} onPointerDown={ripple("seg" + l)} onClick={() => setLang(l)}>
+                <span className="m3-check"><I n="check" size={18} /></span>{l.toUpperCase()}<R id={"seg" + l} />
+              </button>
+            ))}
+          </div>
+          <button type="button" className="m3-iconbtn m3-state" aria-label={t.theme} onPointerDown={ripple("mode")} onClick={() => setDark(!dark)}>
+            <I n={dark ? "light_mode" : "dark_mode"} /><R id="mode" />
+          </button>
+        </div>
+      </div>
+
+      <div className="m3-hero">
+        <div className="m3-shape" style={{ width: 260, height: 260, background: "var(--prc)", top: -40, left: -70, opacity: .6 }} />
+        <div className="m3-shape" style={{ width: 200, height: 200, background: "var(--tc)", bottom: -30, right: -50, opacity: .6, animationDelay: "-9s" }} />
+        <div style={{ position: "relative" }}>
+          <div className="m3-enter" style={{ animationDelay: ".05s" }}>
+            <span className="m3-chip"><I n="construction" size={18} /><span key={lang + "c"} className="m3-fade">{t.chip}</span></span>
+          </div>
+          <h1 key={lang + "h"} className="m3-headline m3-display m3-fade">{t.headline}</h1>
+          <p key={lang + "d"} className="m3-fade" style={{ font: "400 18px/26px 'Roboto Flex'", color: "var(--on-sfv)", maxWidth: 520, margin: "16px auto 0" }}>{t.desc}</p>
+          <div className="m3-lin" role="progressbar" aria-label={t.progress}>
+            <span style={{ animation: "m3-bar1 2.1s cubic-bezier(.65,.815,.735,.395) infinite" }} />
+            <span style={{ animation: "m3-bar2 2.1s cubic-bezier(.165,.84,.44,1) 1.15s infinite" }} />
+          </div>
+          <div key={lang + "p"} className="m3-label m3-fade" style={{ color: "var(--on-sfv)" }}>{t.progress}</div>
+        </div>
+      </div>
+
+      <div className="m3-tabs" role="tablist">
+        {t.tabs.map((name, i) => (
+          <button key={i} type="button" role="tab" aria-selected={tab === i} className="m3-tab m3-state" onPointerDown={ripple("tab" + i)} onClick={() => setTab(i)}>
+            <I n={i === 0 ? "android" : "person"} fill={tab === i} size={20} />{name}<R id={"tab" + i} />
+          </button>
+        ))}
+      </div>
+      <div style={{ position: "relative", maxWidth: 400, margin: "0 auto" }}>
+        <span className="m3-ind" style={{ left: tab === 0 ? "10%" : "60%", width: "30%" }} />
+      </div>
+
+      <div className="m3-cards">
+        <div className={"m3-card m3-elev m3-enter" + (tab === 0 ? " m3-sel" : "")} style={{ animationDelay: ".15s" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ position: "relative", width: 88, height: 88, borderRadius: 26, overflow: "hidden", flex: "none", animation: "m3-bob 4s var(--emph) infinite", boxShadow: "0 6px 20px rgba(142,74,111,.35)" }}><Icon /></div>
+            <div style={{ minWidth: 0 }}>
+              <div className="m3-display" style={{ fontSize: 24, fontWeight: 700 }}>Hologram</div>
+              <div key={lang + "r"} className="m3-fade" style={{ fontSize: 14, color: "var(--on-sfv)" }}>{t.appRole}</div>
+            </div>
+          </div>
+          <div className="m3-out" style={{ borderRadius: 16, padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span key={lang + "st"} className="m3-label m3-fade">{t.status}</span>
+            <span key={lang + "sv"} className="m3-fade" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--pr)", fontWeight: 600 }}><I n="schedule" size={18} />{t.statusVal}</span>
+          </div>
+        </div>
+
+        <div className={"m3-card m3-filled m3-enter" + (tab === 1 ? " m3-sel" : "")} style={{ animationDelay: ".25s" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <img src="/images/d4n14.jpg" alt="d4n14" style={{ width: 88, height: 88, borderRadius: "50%", objectFit: "cover", margin: 0, flex: "none", border: "3px solid var(--pr)" }} />
+            <div style={{ minWidth: 0 }}>
+              <div className="m3-display" style={{ fontSize: 24, fontWeight: 700 }}>d4n14</div>
+              <div key={lang + "dr"} className="m3-fade" style={{ fontSize: 14, opacity: .8 }}>{t.devRole}</div>
+              <div className="m3-mono" style={{ fontSize: 13, opacity: .7 }}>@theftfelt</div>
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <a href={tg} target="_blank" rel="noreferrer" className="m3-btn m3-btn-f m3-state" onPointerDown={ripple("b1")}>
+              <I n="send" size={18} /><span key={lang + "b1"} className="m3-fade">{t.contact}</span><R id="b1" />
+            </a>
+            <a href={tg} target="_blank" rel="noreferrer" className="m3-btn m3-btn-t m3-state" onPointerDown={ripple("b2")}>
+              <I n="chat" size={18} /><span key={lang + "b2"} className="m3-fade">{t.write}</span><R id="b2" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 760, margin: "0 auto", padding: "16px 24px 8px" }}>
+        <div key={lang + "ah"} className="m3-display m3-fade" style={{ fontSize: 28, fontWeight: 700, marginBottom: 16 }}>{t.aboutTitle}</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12 }}>
+          {t.facts.map((f, i) => (
+            <div key={lang + "f" + i} className="m3-card m3-out m3-state m3-fade" style={{ gap: 10, padding: 20, borderRadius: 24, animationDelay: i * 0.06 + "s" }} onMouseEnter={() => setFact(i)}>
+              <div style={{ width: 48, height: 48, borderRadius: 16, display: "grid", placeItems: "center", background: fact === i ? "var(--pr)" : "var(--sc)", color: fact === i ? "var(--on-pr)" : "var(--on-sc)", transition: "all .35s var(--spring)", transform: fact === i ? "rotate(-8deg) scale(1.08)" : "none" }}>
+                <I n={f.icon} fill={fact === i} />
+              </div>
+              <div className="m3-label" style={{ color: "var(--on-sfv)" }}>{f.label}</div>
+              <div style={{ fontSize: 20, fontWeight: 700 }}>{f.value}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 760, margin: "0 auto", padding: "32px 24px 8px" }}>
+        <div className="m3-card m3-filled" style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 20, background: "var(--tc)", color: "var(--on-tc)" }}>
+          <span style={{ width: 56, height: 56, borderRadius: 18, display: "grid", placeItems: "center", background: "var(--on-tc)", color: "var(--tc)", flex: "none", animation: "m3-bob 3s var(--emph) infinite" }}><I n="notifications_active" fill size={28} /></span>
+          <div style={{ flex: "1 1 220px", minWidth: 0 }}>
+            <div key={lang + "nt"} className="m3-display m3-fade" style={{ fontSize: 20, fontWeight: 700 }}>{t.notifyTitle}</div>
+            <div key={lang + "nd"} className="m3-fade" style={{ fontSize: 15, opacity: .85 }}>{t.notifyText}</div>
+          </div>
+          <a href={tg} target="_blank" rel="noreferrer" className="m3-btn m3-btn-f m3-state" onPointerDown={ripple("nb")}>
+            <I n="send" size={18} /><span key={lang + "nb"} className="m3-fade">{t.write}</span><R id="nb" />
+          </a>
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 760, margin: "0 auto", padding: "16px 24px 8px" }}>
+        <div className="m3-card m3-out" style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 20 }}>
+          <span style={{ width: 56, height: 56, borderRadius: 18, display: "grid", placeItems: "center", background: "var(--sc)", color: "var(--on-sc)", flex: "none" }}><I n="code" size={28} /></span>
+          <div style={{ flex: "1 1 220px", minWidth: 0 }}>
+            <div key={lang + "srt"} className="m3-display m3-fade" style={{ fontSize: 20, fontWeight: 700 }}>{t.srcTitle}</div>
+            <div className="m3-mono" style={{ fontSize: 13, color: "var(--on-sfv)", overflowWrap: "anywhere" }}>ezxa21321/hologram-website</div>
+          </div>
+          <a href={src} target="_blank" rel="noreferrer" className="m3-btn m3-btn-t m3-state" onPointerDown={ripple("src")}>
+            <I n="open_in_new" size={18} /><span key={lang + "srb"} className="m3-fade">GitHub</span><R id="src" />
+          </a>
+        </div>
+      </div>
+
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 16, padding: "32px 24px 32px" }}>
+        <span key={lang + "th"} className="m3-fade" style={{ fontSize: 16 }}>{t.theme}</span>
+        <button type="button" role="switch" aria-checked={dark} aria-label={t.theme} className="m3-switch" onClick={() => setDark(!dark)}>
+          <span className="m3-thumb">{dark && <I n="check" size={16} />}</span>
+        </button>
+      </div>
+
+      <div style={{ textAlign: "center", padding: "0 24px 100px", color: "var(--on-sfv)", fontSize: 14 }}>
+        <span key={lang + "m"} className="m3-fade">{t.made}</span> · <span className="m3-mono">d4n14</span>
+      </div>
+
+      <a href={tg} target="_blank" rel="noreferrer" className="m3-fab m3-state" onPointerDown={ripple("fab")}>
+        <I n="send" fill /><span key={lang + "f"} className="m3-fade">{t.contact}</span><R id="fab" />
+      </a>
+    </div>
+  );
+};
