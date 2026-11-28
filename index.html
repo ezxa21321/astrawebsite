@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>astra</title>
-<meta name="description" content="astra: неофициальный клиент Telegram. Скоро.">
+<meta name="description" content="astra: unofficial Telegram client. Coming soon.">
 <meta name="theme-color" content="#191115">
 <meta property="og:title" content="astra">
-<meta property="og:description" content="astra: неофициальный клиент Telegram. Скоро.">
+<meta property="og:description" content="astra: unofficial Telegram client. Coming soon.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="images/icon-fg.webp">
 <link rel="icon" type="image/webp" href="images/icon-fg.webp">
@@ -105,10 +105,6 @@ h1 { margin-block: 0; }
     <span class="m3-display" style="font-size:20px;font-weight:700">astra</span>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
-    <div class="m3-seg" role="group" aria-label="Language">
-      <button type="button" class="m3-state" data-lang="ru" aria-pressed="true"><span class="m3-check"><span class="m3-ic" style="font-size:18px">check</span></span>RU</button>
-      <button type="button" class="m3-state" data-lang="en" aria-pressed="false"><span class="m3-check"><span class="m3-ic" style="font-size:18px">check</span></span>EN</button>
-    </div>
     <button type="button" class="m3-iconbtn m3-state" id="modeBtn" data-aria="theme"><span class="m3-ic" style="font-size:24px" id="modeIc">light_mode</span></button>
   </div>
 </div>
@@ -170,7 +166,7 @@ h1 { margin-block: 0; }
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
     <div class="m3-card m3-out m3-state m3-fade fact" data-fact="0" style="gap:10px;padding:20px;border-radius:24px"><div class="m3-factic on"><span class="m3-ic" style="font-size:24px">android</span></div><div data-t="fl0" class="m3-label" style="color:var(--on-sfv)"></div><div style="font-size:20px;font-weight:700">Android 6.0+</div></div>
     <div class="m3-card m3-out m3-state m3-fade fact" data-fact="1" style="gap:10px;padding:20px;border-radius:24px;animation-delay:.06s"><div class="m3-factic"><span class="m3-ic" style="font-size:24px">send</span></div><div class="m3-label" style="color:var(--on-sfv)">Telegram</div><div style="font-size:20px;font-weight:700">13.2.2</div></div>
-    <div class="m3-card m3-out m3-state m3-fade fact" data-fact="2" style="gap:10px;padding:20px;border-radius:24px;animation-delay:.12s"><div class="m3-factic"><span class="m3-ic" style="font-size:24px">package_2</span></div><div data-t="fl2" class="m3-label" style="color:var(--on-sfv)"></div><div style="font-size:20px;font-weight:700">com.hologram</div></div>
+    <div class="m3-card m3-out m3-state m3-fade fact" data-fact="2" style="gap:10px;padding:20px;border-radius:24px;animation-delay:.12s"><div class="m3-factic"><span class="m3-ic" style="font-size:24px">package_2</span></div><div data-t="fl2" class="m3-label" style="color:var(--on-sfv)"></div><div style="font-size:20px;font-weight:700">com.astra</div></div>
   </div>
 </div>
 
@@ -209,11 +205,11 @@ h1 { margin-block: 0; }
 
 <script>
 const T = {
-  ru: { chip:"В разработке", headline:"Скоро", desc:"Экспериментальный неофициальный клиент Telegram, основанный на исходном коде оригинала.", appRole:"Форк Telegram для Android", status:"Статус", statusVal:"Скоро", devRole:"Разработчик", contact:"Связаться", write:"Написать", theme:"Тёмная тема", tab0:"Приложение", tab1:"Разработчик", progress:"Идёт разработка", made:"Сделано с любовью", srcTitle:"Исходный код сайта", aboutTitle:"О проекте", fl0:"Платформа", fl2:"Пакет", notifyTitle:"Не пропусти релиз", notifyText:"Напиши разработчику в Telegram, чтобы узнать о выходе первым." },
   en: { chip:"In development", headline:"Soon", desc:"Experimental unofficial Telegram client based on the original source code.", appRole:"Telegram fork for Android", status:"Status", statusVal:"Soon", devRole:"Developer", contact:"Contact", write:"Message", theme:"Dark theme", tab0:"App", tab1:"Developer", progress:"Work in progress", made:"Made with love", srcTitle:"Website source code", aboutTitle:"About", fl0:"Platform", fl2:"Package", notifyTitle:"Don't miss the release", notifyText:"Message the developer on Telegram to be the first to know." }
 };
 const app = document.getElementById("app");
-let lang = "ru", dark = true;
+const lang = "en";
+let dark = true;
 
 function applyLang(animate) {
   const t = T[lang];
@@ -226,7 +222,6 @@ function applyLang(animate) {
   });
   document.querySelectorAll("[data-aria=theme]").forEach(el => el.setAttribute("aria-label", t.theme));
   document.querySelector("[data-aria=progress]").setAttribute("aria-label", t.progress);
-  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
 }
 function applyTheme() {
   app.classList.toggle("m3-dark", dark);
@@ -248,7 +243,6 @@ function setFact(i) {
   document.querySelectorAll(".fact").forEach(f => f.querySelector(".m3-factic").classList.toggle("on", +f.dataset.fact === i));
 }
 
-document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; applyLang(true); }));
 document.getElementById("modeBtn").addEventListener("click", () => { dark = !dark; applyTheme(); });
 document.getElementById("switchBtn").addEventListener("click", () => { dark = !dark; applyTheme(); });
 document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => setTab(+b.dataset.tab)));
