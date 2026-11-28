@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hologram</title>
+<meta name="description" content="Hologram: неофициальный клиент Telegram. Скоро.">
+<meta name="theme-color" content="#191115">
+<meta property="og:title" content="Hologram">
+<meta property="og:description" content="Hologram: неофициальный клиент Telegram. Скоро.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/icon-fg.webp">
+<link rel="icon" type="image/webp" href="images/icon-fg.webp">
+<link rel="apple-touch-icon" href="images/icon-fg.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&family=Unbounded:wght@500;700;900&family=Roboto+Mono:wght@500&family=Material+Symbols+Rounded:opsz,wght,FILL@24,400..700,0..1&display=swap">
+<style>
+html, body, #root { margin: 0; min-height: 100%; background: #191115; }
+body { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+h1 { margin-block: 0; }
+
+.m3-light { --pr:#8E4A6F; --on-pr:#FFFFFF; --prc:#FFD8E9; --on-prc:#3A0729; --sec:#715764; --sc:#FBD9E8; --on-sc:#291520;
+  --ter:#7F553A; --tc:#FFDBC8; --on-tc:#311302; --sf:#FFF8F8; --sf1:#FAF0F3; --sf2:#F4EAEE; --sf3:#EEE4E8; --sfh:#E9DEE2;
+  --on-sf:#21191D; --on-sfv:#504348; --ol:#827378; --olv:#D4C2C7; }
+.m3-dark { --pr:#FFAFD8; --on-pr:#561D3F; --prc:#713357; --on-prc:#FFD8E9; --sec:#DFBDCC; --sc:#584050; --on-sc:#FBD9E8;
+  --ter:#F3BB9A; --tc:#643F25; --on-tc:#FFDBC8; --sf:#181115; --sf1:#211A1D; --sf2:#251E21; --sf3:#30282C; --sfh:#3B3236;
+  --on-sf:#EEDFE3; --on-sfv:#D4C2C7; --ol:#9D8C91; --olv:#504348; }
+.m3 { --emph: cubic-bezier(.2,0,0,1); --emph-dec: cubic-bezier(.05,.7,.1,1); --spring: cubic-bezier(.34,1.56,.64,1);
+  position: relative; overflow: hidden; width: 100%; min-height: 100vh; border-radius: 0; background: var(--sf); color: var(--on-sf);
+  font-family: "Roboto Flex", Roboto, system-ui, sans-serif; transition: background .5s var(--emph), color .5s var(--emph); }
+.m3 * { box-sizing: border-box; }
+.m3-ic { font-family: "Material Symbols Rounded"; font-weight: normal; line-height: 1; letter-spacing: normal; display: inline-block; white-space: nowrap; -webkit-font-smoothing: antialiased; }
+.m3-display { font-family: "Unbounded", "Roboto Flex", sans-serif; }
+.m3-mono { font-family: "Roboto Mono", monospace; }
+.m3-state { position: relative; overflow: hidden; isolation: isolate; }
+.m3-state::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0; transition: opacity .2s var(--emph); pointer-events: none; }
+.m3-state:hover::after { opacity: .08; } .m3-state:active::after { opacity: .12; }
+.m3-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .2; pointer-events: none; animation: m3-rip .6s var(--emph) forwards; }
+@keyframes m3-rip { from { transform: scale(0); opacity: .25; } to { transform: scale(1); opacity: 0; } }
+@keyframes m3-enter { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes m3-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes m3-morph { 0%,100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0); } 50% { border-radius: 63% 37% 38% 62% / 55% 61% 39% 45%; transform: rotate(180deg); } }
+@keyframes m3-bar1 { 0% { left: -35%; right: 100%; } 60%,100% { left: 100%; right: -90%; } }
+@keyframes m3-bar2 { 0% { left: -200%; right: 100%; } 60%,100% { left: 107%; right: -8%; } }
+@keyframes m3-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.m3-enter { animation: m3-enter .7s var(--emph-dec) both; }
+.m3-fade { animation: m3-fade .4s var(--emph-dec) both; }
+.m3-bar { height: 64px; padding: 0 8px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--sf2); }
+.m3-iconbtn { width: 40px; height: 40px; border-radius: 20px; border: 0; background: transparent; color: var(--on-sfv); display: grid; place-items: center; cursor: pointer; }
+.m3-seg { display: inline-flex; height: 40px; border: 1px solid var(--ol); border-radius: 20px; overflow: hidden; }
+.m3-seg button { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; background: transparent; color: var(--on-sf); font: 500 14px/20px "Roboto Flex", sans-serif; letter-spacing: .1px; cursor: pointer; transition: background .3s var(--emph), color .3s var(--emph); }
+.m3-seg button + button { border-left: 1px solid var(--ol); }
+.m3-seg button[aria-pressed="true"] { background: var(--sc); color: var(--on-sc); }
+.m3-seg .m3-check { width: 0; overflow: hidden; transition: width .3s var(--spring); }
+.m3-seg button[aria-pressed="true"] .m3-check { width: 18px; }
+.m3-hero { position: relative; padding: 56px 24px 40px; text-align: center; }
+.m3-shape { position: absolute; pointer-events: none; animation: m3-morph 18s ease-in-out infinite; }
+.m3-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px 0 8px; border-radius: 8px; border: 1px solid var(--olv); color: var(--on-sfv); font: 500 14px/20px "Roboto Flex"; background: var(--sf1); }
+.m3-headline { font-size: clamp(64px, 13vw, 160px); font-weight: 900; line-height: 1; margin: 20px 0 0; color: var(--pr); letter-spacing: -.03em; }
+.m3-lin { position: relative; height: 4px; width: min(320px, 80%); margin: 28px auto 8px; border-radius: 2px; background: var(--prc); overflow: hidden; }
+.m3-lin span { position: absolute; top: 0; bottom: 0; background: var(--pr); border-radius: 2px; }
+.m3-tabs { display: flex; justify-content: center; border-bottom: 1px solid var(--olv); margin: 0 24px; }
+.m3-tab { position: relative; flex: 0 1 200px; height: 48px; border: 0; background: transparent; color: var(--on-sfv); font: 500 14px "Roboto Flex"; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.m3-tab[aria-selected="true"] { color: var(--pr); }
+.m3-ind { position: absolute; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--pr); transition: left .45s var(--emph), width .45s var(--emph); }
+.m3-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 24px; max-width: 760px; margin: 0 auto; }
+.m3-card { border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px; transition: transform .4s var(--emph), box-shadow .4s var(--emph), background .4s var(--emph); }
+.m3-card:hover { transform: translateY(-4px); }
+.m3-elev { background: var(--sf1); box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15); }
+.m3-elev:hover { box-shadow: 0 2px 3px rgba(0,0,0,.3), 0 6px 10px 4px rgba(0,0,0,.15); }
+.m3-filled { background: var(--prc); color: var(--on-prc); }
+.m3-out { background: var(--sf); border: 1px solid var(--olv); }
+.m3-sel { outline: 3px solid var(--pr); outline-offset: 2px; }
+.m3-btn { height: 40px; padding: 0 24px 0 16px; border-radius: 20px; border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 14px "Roboto Flex"; letter-spacing: .1px; text-decoration: none; cursor: pointer; }
+.m3-btn-f { background: var(--pr); color: var(--on-pr); }
+.m3-btn-t { background: var(--sc); color: var(--on-sc); }
+.m3-label { font: 500 12px/16px "Roboto Mono"; letter-spacing: .5px; text-transform: uppercase; opacity: .8; }
+.m3-switch { position: relative; width: 52px; height: 32px; border-radius: 16px; border: 2px solid var(--ol); background: var(--sfh); cursor: pointer; padding: 0; transition: background .3s var(--emph), border-color .3s var(--emph); flex: none; }
+.m3-switch[aria-checked="true"] { background: var(--pr); border-color: var(--pr); }
+.m3-thumb { position: absolute; top: 50%; left: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--ol); transform: translateY(-50%); display: grid; place-items: center; transition: all .35s var(--spring); }
+.m3-switch[aria-checked="true"] .m3-thumb { left: 22px; width: 24px; height: 24px; background: var(--on-pr); color: var(--prc); }
+.m3-fab { position: fixed; right: 24px; bottom: 24px; height: 56px; padding: 0 20px 0 16px; border-radius: 16px; background: var(--tc); color: var(--on-tc); display: inline-flex; align-items: center; gap: 12px; font: 500 16px "Roboto Flex"; text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 8px 3px rgba(0,0,0,.15); transition: box-shadow .3s var(--emph), transform .3s var(--emph); }
+.m3-fab:hover { box-shadow: 0 2px 3px rgba(0,0,0,.3), 0 6px 10px 4px rgba(0,0,0,.15); transform: translateY(-2px); }
+@media (max-width: 640px) { .m3-fab { position: static; margin: 0 24px 24px; display: flex; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .m3 *, .m3 *::before, .m3 *::after { animation: none !important; transition: none !important; } }
+.m3-ic { font-variation-settings: 'FILL' var(--f,0), 'wght' 500; }
+.m3-ic.f { --f: 1; }
+.m3-tab[aria-selected="true"] .m3-ic { --f: 1; }
+.m3-factic { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--sc); color: var(--on-sc); transition: all .35s var(--spring); }
+.m3-factic.on { background: var(--pr); color: var(--on-pr); transform: rotate(-8deg) scale(1.08); }
+.m3-factic.on .m3-ic { --f: 1; }
+.m3 img { margin: 0; }
+
+</style>
+</head>
+<body>
+<div id="app" class="m3 m3-dark">
+
+<div class="m3-bar m3-enter">
+  <div style="display:flex;align-items:center;gap:12px;min-width:0">
+    <div style="position:relative;width:36px;height:36px;border-radius:12px;overflow:hidden;flex:none"><img src="images/icon-bg.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><img src="images/icon-fg.webp" alt="Hologram" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.5)"></div>
+    <span class="m3-display" style="font-size:20px;font-weight:700">Hologram</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <div class="m3-seg" role="group" aria-label="Language">
+      <button type="button" class="m3-state" data-lang="ru" aria-pressed="true"><span class="m3-check"><span class="m3-ic" style="font-size:18px">check</span></span>RU</button>
+      <button type="button" class="m3-state" data-lang="en" aria-pressed="false"><span class="m3-check"><span class="m3-ic" style="font-size:18px">check</span></span>EN</button>
+    </div>
+    <button type="button" class="m3-iconbtn m3-state" id="modeBtn" data-aria="theme"><span class="m3-ic" style="font-size:24px" id="modeIc">light_mode</span></button>
+  </div>
+</div>
+
+<div class="m3-hero">
+  <div class="m3-shape" style="width:260px;height:260px;background:var(--prc);top:-40px;left:-70px;opacity:.6"></div>
+  <div class="m3-shape" style="width:200px;height:200px;background:var(--tc);bottom:-30px;right:-50px;opacity:.6;animation-delay:-9s"></div>
+  <div style="position:relative">
+    <div class="m3-enter" style="animation-delay:.05s"><span class="m3-chip"><span class="m3-ic" style="font-size:18px">construction</span><span data-t="chip" class="m3-fade " style=""></span></span></div>
+    <h1 data-t="headline" class="m3-headline m3-display m3-fade"></h1>
+    <p data-t="desc" class="m3-fade" style="font:400 18px/26px 'Roboto Flex';color:var(--on-sfv);max-width:520px;margin:16px auto 0"></p>
+    <div class="m3-lin" role="progressbar" data-aria="progress">
+      <span style="animation:m3-bar1 2.1s cubic-bezier(.65,.815,.735,.395) infinite"></span>
+      <span style="animation:m3-bar2 2.1s cubic-bezier(.165,.84,.44,1) 1.15s infinite"></span>
+    </div>
+    <div data-t="progress" class="m3-label m3-fade" style="color:var(--on-sfv)"></div>
+  </div>
+</div>
+
+<div class="m3-tabs" role="tablist">
+  <button type="button" role="tab" class="m3-tab m3-state" data-tab="0" aria-selected="true"><span class="m3-ic" style="font-size:20px">android</span><span data-t="tab0"></span></button>
+  <button type="button" role="tab" class="m3-tab m3-state" data-tab="1" aria-selected="false"><span class="m3-ic" style="font-size:20px">person</span><span data-t="tab1"></span></button>
+</div>
+<div style="position:relative;max-width:400px;margin:0 auto"><span class="m3-ind" id="ind" style="left:10%;width:30%"></span></div>
+
+<div class="m3-cards">
+  <div class="m3-card m3-elev m3-enter m3-sel" id="card0" style="animation-delay:.15s">
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="position:relative;width:88px;height:88px;border-radius:26px;overflow:hidden;flex:none;animation:m3-bob 4s var(--emph) infinite;box-shadow:0 6px 20px rgba(142,74,111,.35)"><img src="images/icon-bg.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><img src="images/icon-fg.webp" alt="Hologram" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.5)"></div>
+      <div style="min-width:0">
+        <div class="m3-display" style="font-size:24px;font-weight:700">Hologram</div>
+        <div data-t="appRole" class="m3-fade " style="font-size:14px;color:var(--on-sfv)"></div>
+      </div>
+    </div>
+    <div class="m3-out" style="border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+      <span data-t="status" class="m3-fade m3-label" style=""></span>
+      <span class="m3-fade" style="display:inline-flex;align-items:center;gap:6px;color:var(--pr);font-weight:600"><span class="m3-ic" style="font-size:18px">schedule</span><span data-t="statusVal"></span></span>
+    </div>
+  </div>
+
+  <div class="m3-card m3-filled m3-enter" id="card1" style="animation-delay:.25s">
+    <div style="display:flex;align-items:center;gap:16px">
+      <img src="images/d4n14.jpg" alt="d4n14" style="width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--pr)">
+      <div style="min-width:0">
+        <div class="m3-display" style="font-size:24px;font-weight:700">d4n14</div>
+        <div data-t="devRole" class="m3-fade " style="font-size:14px;opacity:.8"></div>
+        <div class="m3-mono" style="font-size:13px;opacity:.7">@theftfelt</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://theftfelt.t.me" target="_blank" rel="noreferrer" class="m3-btn m3-btn-f m3-state"><span class="m3-ic" style="font-size:18px">send</span><span data-t="contact" class="m3-fade " style=""></span></a>
+      <a href="https://theftfelt.t.me" target="_blank" rel="noreferrer" class="m3-btn m3-btn-t m3-state"><span class="m3-ic" style="font-size:18px">chat</span><span data-t="write" class="m3-fade " style=""></span></a>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:760px;margin:0 auto;padding:16px 24px 8px">
+  <div data-t="aboutTitle" class="m3-fade m3-display" style="font-size:28px;font-weight:700;margin-bottom:16px"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+    <div class="m3-card m3-out m3-state m3-fade fact" data-fact="0" style="gap:10px;padding:20px;border-radius:24px"><div class="m3-factic on"><span class="m3-ic" style="font-size:24px">android</span></div><div data-t="fl0" class="m3-label" style="color:var(--on-sfv)"></div><div style="font-size:20px;font-weight:700">Android 6.0+</div></div>
+    <div class="m3-card m3-out m3-state m3-fade fact" data-fact="1" style="gap:10px;padding:20px;border-radius:24px;animation-delay:.06s"><div class="m3-factic"><span class="m3-ic" style="font-size:24px">send</span></div><div class="m3-label" style="color:var(--on-sfv)">Telegram</div><div style="font-size:20px;font-weight:700">13.2.2</div></div>
+    <div class="m3-card m3-out m3-state m3-fade fact" data-fact="2" style="gap:10px;padding:20px;border-radius:24px;animation-delay:.12s"><div class="m3-factic"><span class="m3-ic" style="font-size:24px">package_2</span></div><div data-t="fl2" class="m3-label" style="color:var(--on-sfv)"></div><div style="font-size:20px;font-weight:700">com.hologram</div></div>
+  </div>
+</div>
+
+<div style="max-width:760px;margin:0 auto;padding:32px 24px 8px">
+  <div class="m3-card m3-filled" style="flex-direction:row;align-items:center;flex-wrap:wrap;gap:20px;background:var(--tc);color:var(--on-tc)">
+    <span style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--on-tc);color:var(--tc);flex:none;animation:m3-bob 3s var(--emph) infinite"><span class="m3-ic f" style="font-size:28px">notifications_active</span></span>
+    <div style="flex:1 1 220px;min-width:0">
+      <div data-t="notifyTitle" class="m3-fade m3-display" style="font-size:20px;font-weight:700"></div>
+      <div data-t="notifyText" class="m3-fade " style="font-size:15px;opacity:.85"></div>
+    </div>
+    <a href="https://theftfelt.t.me" target="_blank" rel="noreferrer" class="m3-btn m3-btn-f m3-state"><span class="m3-ic" style="font-size:18px">send</span><span data-t="write" class="m3-fade " style=""></span></a>
+  </div>
+</div>
+
+<div style="max-width:760px;margin:0 auto;padding:16px 24px 8px">
+  <div class="m3-card m3-out" style="flex-direction:row;align-items:center;flex-wrap:wrap;gap:20px">
+    <span style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--sc);color:var(--on-sc);flex:none"><span class="m3-ic" style="font-size:28px">code</span></span>
+    <div style="flex:1 1 220px;min-width:0">
+      <div data-t="srcTitle" class="m3-fade m3-display" style="font-size:20px;font-weight:700"></div>
+      <div class="m3-mono" style="font-size:13px;color:var(--on-sfv);overflow-wrap:anywhere">ezxa21321/hologram-website</div>
+    </div>
+    <a href="https://github.com/ezxa21321/hologram-website" target="_blank" rel="noreferrer" class="m3-btn m3-btn-t m3-state"><span class="m3-ic" style="font-size:18px">open_in_new</span><span>GitHub</span></a>
+  </div>
+</div>
+
+<div style="display:flex;justify-content:center;align-items:center;gap:16px;padding:32px 24px">
+  <span data-t="theme" class="m3-fade " style="font-size:16px"></span>
+  <button type="button" role="switch" aria-checked="true" id="switchBtn" data-aria="theme" class="m3-switch"><span class="m3-thumb" id="thumb"><span class="m3-ic" style="font-size:16px">check</span></span></button>
+</div>
+
+<div style="text-align:center;padding:0 24px 100px;color:var(--on-sfv);font-size:14px"><span data-t="made" class="m3-fade " style=""></span> · <span class="m3-mono">d4n14</span></div>
+
+<a href="https://theftfelt.t.me" target="_blank" rel="noreferrer" class="m3-fab m3-state"><span class="m3-ic f" style="font-size:24px">send</span><span data-t="contact" class="m3-fade " style=""></span></a>
+
+</div>
+
+<script>
+const T = {
+  ru: { chip:"В разработке", headline:"Скоро", desc:"Экспериментальный неофициальный клиент Telegram, основанный на исходном коде оригинала.", appRole:"Форк Telegram для Android", status:"Статус", statusVal:"Скоро", devRole:"Разработчик", contact:"Связаться", write:"Написать", theme:"Тёмная тема", tab0:"Приложение", tab1:"Разработчик", progress:"Идёт разработка", made:"Сделано с любовью", srcTitle:"Исходный код сайта", aboutTitle:"О проекте", fl0:"Платформа", fl2:"Пакет", notifyTitle:"Не пропусти релиз", notifyText:"Напиши разработчику в Telegram, чтобы узнать о выходе первым." },
+  en: { chip:"In development", headline:"Soon", desc:"Experimental unofficial Telegram client based on the original source code.", appRole:"Telegram fork for Android", status:"Status", statusVal:"Soon", devRole:"Developer", contact:"Contact", write:"Message", theme:"Dark theme", tab0:"App", tab1:"Developer", progress:"Work in progress", made:"Made with love", srcTitle:"Website source code", aboutTitle:"About", fl0:"Platform", fl2:"Package", notifyTitle:"Don't miss the release", notifyText:"Message the developer on Telegram to be the first to know." }
+};
+const app = document.getElementById("app");
+let lang = "ru", dark = true;
+
+function applyLang(animate) {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    el.textContent = t[el.dataset.t];
+    if (animate && el.classList.contains("m3-fade")) {
+      el.classList.remove("m3-fade"); void el.offsetWidth; el.classList.add("m3-fade");
+    }
+  });
+  document.querySelectorAll("[data-aria=theme]").forEach(el => el.setAttribute("aria-label", t.theme));
+  document.querySelector("[data-aria=progress]").setAttribute("aria-label", t.progress);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+}
+function applyTheme() {
+  app.classList.toggle("m3-dark", dark);
+  app.classList.toggle("m3-light", !dark);
+  document.getElementById("modeIc").textContent = dark ? "light_mode" : "dark_mode";
+  const sw = document.getElementById("switchBtn");
+  sw.setAttribute("aria-checked", dark);
+  document.getElementById("thumb").style.visibility = dark ? "visible" : "hidden";
+  document.documentElement.style.background = document.body.style.background = dark ? "#191115" : "#FFF8F8";
+  document.querySelector('meta[name=theme-color]').content = dark ? "#191115" : "#FFF8F8";
+}
+function setTab(i) {
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", +b.dataset.tab === i));
+  document.getElementById("ind").style.left = i === 0 ? "10%" : "60%";
+  document.getElementById("card0").classList.toggle("m3-sel", i === 0);
+  document.getElementById("card1").classList.toggle("m3-sel", i === 1);
+}
+function setFact(i) {
+  document.querySelectorAll(".fact").forEach(f => f.querySelector(".m3-factic").classList.toggle("on", +f.dataset.fact === i));
+}
+
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; applyLang(true); }));
+document.getElementById("modeBtn").addEventListener("click", () => { dark = !dark; applyTheme(); });
+document.getElementById("switchBtn").addEventListener("click", () => { dark = !dark; applyTheme(); });
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => setTab(+b.dataset.tab)));
+document.querySelectorAll(".fact").forEach(f => f.addEventListener("mouseenter", () => setFact(+f.dataset.fact)));
+
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest(".m3-state");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 2.2;
+  const s = document.createElement("span");
+  s.className = "m3-ripple";
+  s.style.cssText = `left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px;width:${size}px;height:${size}px`;
+  el.appendChild(s);
+  setTimeout(() => s.remove(), 600);
+});
+
+applyLang(false);
+applyTheme();
+</script>
+</body>
+</html>
